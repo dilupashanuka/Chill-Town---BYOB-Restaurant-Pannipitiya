@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Menu — Chill Town BYOB Restaurant Pannipitiya</title>
+<meta name="description" content="Explore Chill Town's exquisite menu crafted by a 5-star hotel chef. Bite buffets, à la carte fine dining, and more in Pannipitiya."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="shortcut icon" href="logo.png" type="image/x-icon">
+<style>
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+.tab-btn {
+  background: transparent;
+  border: 1px solid rgba(212,175,55,0.25);
+  color: var(--text-muted);
+  padding: 0.6rem 1.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.tab-btn.active, .tab-btn:hover {
+  background: var(--gradient-gold);
+  border-color: transparent;
+  color: var(--dark);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.menu-card {
+  background: var(--dark-2);
+  border: 1px solid rgba(212,175,55,0.1);
+  padding: 1.8rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.menu-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--gradient-gold);
+  transition: height 0.4s ease;
+}
+.menu-card:hover::before { height: 100%; }
+.menu-card:hover {
+  border-color: rgba(212,175,55,0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+.menu-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+.menu-item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  flex: 1;
+}
+.menu-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  margin-left: 1rem;
+}
+.menu-desc {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.menu-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.menu-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  background: rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.2);
+  color: var(--gold-dark);
+}
+.menu-tag.spicy { border-color: rgba(255,107,53,0.3); color: var(--accent); background: rgba(255,107,53,0.08); }
+.menu-tag.new { border-color: rgba(147,51,234,0.3); color: var(--purple-light); background: rgba(147,51,234,0.08); }
+.menu-category {
+  display: none;
+}
+.menu-category.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.buffet-banner {
+  background: linear-gradient(135deg, var(--dark-3), rgba(107,33,168,0.2));
+  border: 1px solid rgba(212,175,55,0.25);
+  padding: 3rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.buffet-banner h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+.buffet-banner p { color: var(--text-muted); margin-bottom: 1.5rem; }
+.chef-section {
+  background: var(--dark-3);
+  border-top: 1px solid rgba(212,175,55,0.1);
+  padding: 5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.chef-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: grayscale(20%);
+}
+@media(max-width:768px) {
+  .chef-section { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Chill Town" style="height:45px; width:auto; max-width: 150px; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <span style="display:none; flex-direction:column;">
+      <span class="nav-logo-main">Chill Town</span>
+      <span class="nav-logo-sub">BYOB Restaurant · Pannipitiya</span>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="entertainment.html">Entertainment</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html" class="nav-cta">Reserve Now</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('food_dish.png');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-label">5-Star Hotel Chef</div>
+    <h1 class="page-hero-title">Our Menu</h1>
+  </div>
+</div>
+
+<!-- BUFFET BANNER -->
+<section class="section" style="background: var(--dark);">
+  <div class="buffet-banner reveal">
+    <div class="section-label">Daily Special</div>
+    <h3>Bite Buffets Available Every Night</h3>
+    <p>Enjoy unlimited bite-sized delights with your drinks. Available from 7 PM alongside live entertainment.</p>
+    <a href="contact.html" class="btn-gold">Reserve for Tonight</a>
+  </div>
+
+  <!-- TABS -->
+  <div class="menu-tabs reveal">
+    <button class="tab-btn active" onclick="showTab('starters', this)">Starters</button>
+    <button class="tab-btn" onclick="showTab('mains', this)">Mains</button>
+    <button class="tab-btn" onclick="showTab('grills', this)">Grills</button>
+    <button class="tab-btn" onclick="showTab('buffet', this)">Bite Buffet</button>
+    <button class="tab-btn" onclick="showTab('desserts', this)">Desserts</button>
+  </div>
+
+  <!-- STARTERS -->
+  <div id="starters" class="menu-category active">
+    <div class="menu-card reveal">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Devilled Calamari</div>
+        <div class="menu-price">LKR 1,800</div>
+      </div>
+      <p class="menu-desc">Crispy fried squid rings tossed in our signature chilli butter sauce with fresh lime.</p>
+      <div class="menu-tags"><span class="menu-tag spicy">Spicy</span><span class="menu-tag">Chef's Pick</span></div>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Crispy Mushroom Bites</div>
+        <div class="menu-price">LKR 1,200</div>
+      </div>
+      <p class="menu-desc">Golden fried button mushrooms with garlic aioli and paprika dust. Perfect bar snack.</p>
+      <div class="menu-tags"><span class="menu-tag">Vegetarian</span><span class="menu-tag new">New</span></div>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Prawn Cocktail</div>
+        <div class="menu-price">LKR 2,200</div>
+      </div>
+      <p class="menu-desc">Chilled tiger prawns with classic Marie Rose sauce, avocado and micro greens.</p>
+      <div class="menu-tags"><span class="menu-tag">Seafood</span></div>
+    </div>
+    <div class="menu-card reveal reveal-delay-1">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Chicken Wings Platter</div>
+        <div class="menu-price">LKR 1,600</div>
+      </div>
+      <p class="menu-desc">6 glazed wings with BBQ or buffalo sauce. Served with blue cheese dip and celery sticks.</p>
+      <div class="menu-tags"><span class="menu-tag">Bestseller</span></div>
+    </div>
+    <div class="menu-card reveal reveal-delay-2">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Bruschetta Trio</div>
+        <div class="menu-price">LKR 1,100</div>
+      </div>
+      <p class="menu-desc">Toasted artisan bread with tomato basil, mushroom truffle, and roasted pepper toppings.</p>
+      <div class="menu-tags"><span class="menu-tag">Vegetarian</span></div>
+    </div>
+    <div class="menu-card reveal reveal-delay-3">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Spicy Fish Cutlets</div>
+        <div class="menu-price">LKR 1,400</div>
+      </div>
+      <p class="menu-desc">Traditional Sri Lankan fish cutlets with a 5-star twist — served with mango chutney.</p>
+      <div class="menu-tags"><span class="menu-tag spicy">Spicy</span><span class="menu-tag">Local Favourite</span></div>
+    </div>
+  </div>
+
+  <!-- MAINS -->
+  <div id="mains" class="menu-category">
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Grilled Sea Bass Fillet</div>
+        <div class="menu-price">LKR 3,800</div>
+      </div>
+      <p class="menu-desc">Pan-seared sea bass with lemon beurre blanc, asparagus and saffron risotto.</p>
+      <div class="menu-tags"><span class="menu-tag">Seafood</span><span class="menu-tag">Chef's Signature</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Slow-Braised Lamb Shank</div>
+        <div class="menu-price">LKR 4,200</div>
+      </div>
+      <p class="menu-desc">8-hour braised lamb with rosemary jus, creamy mash and roasted root vegetables.</p>
+      <div class="menu-tags"><span class="menu-tag">Chef's Pick</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Chicken Supreme</div>
+        <div class="menu-price">LKR 2,800</div>
+      </div>
+      <p class="menu-desc">Airline chicken breast with wild mushroom cream, baby potatoes and green beans.</p>
+      <div class="menu-tags"><span class="menu-tag">Bestseller</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Prawn & Pasta</div>
+        <div class="menu-price">LKR 3,200</div>
+      </div>
+      <p class="menu-desc">King prawns in garlic butter tossed with linguine, cherry tomatoes and fresh basil.</p>
+      <div class="menu-tags"><span class="menu-tag">Seafood</span><span class="menu-tag new">New</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Vegetable Wellington</div>
+        <div class="menu-price">LKR 2,400</div>
+      </div>
+      <p class="menu-desc">Spinach, mushroom & feta in golden puff pastry with red wine reduction.</p>
+      <div class="menu-tags"><span class="menu-tag">Vegetarian</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Devilled Pork</div>
+        <div class="menu-price">LKR 2,600</div>
+      </div>
+      <p class="menu-desc">Classic Sri Lankan devilled pork with capsicum, onion and the chef's secret sauce blend.</p>
+      <div class="menu-tags"><span class="menu-tag spicy">Spicy</span><span class="menu-tag">Local Favourite</span></div>
+    </div>
+  </div>
+
+  <!-- GRILLS -->
+  <div id="grills" class="menu-category">
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Mixed Grill Platter</div>
+        <div class="menu-price">LKR 5,500</div>
+      </div>
+      <p class="menu-desc">Lamb chop, chicken thigh, beef sirloin, sausage and grilled prawn with 3 dipping sauces.</p>
+      <div class="menu-tags"><span class="menu-tag">For 2</span><span class="menu-tag">Chef's Pick</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Beef Sirloin 200g</div>
+        <div class="menu-price">LKR 4,800</div>
+      </div>
+      <p class="menu-desc">Premium sirloin cooked to your liking, with truffle fries and house salad.</p>
+      <div class="menu-tags"><span class="menu-tag">Grills</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">BBQ Chicken Half</div>
+        <div class="menu-price">LKR 2,900</div>
+      </div>
+      <p class="menu-desc">Marinated half chicken slow grilled over charcoal with smoky BBQ glaze and coleslaw.</p>
+      <div class="menu-tags"><span class="menu-tag">Bestseller</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Tiger Prawn Skewers</div>
+        <div class="menu-price">LKR 3,600</div>
+      </div>
+      <p class="menu-desc">6 jumbo prawns grilled with herb butter, garlic and lemon, served with saffron rice.</p>
+      <div class="menu-tags"><span class="menu-tag">Seafood</span><span class="menu-tag new">New</span></div>
+    </div>
+  </div>
+
+  <!-- BUFFET -->
+  <div id="buffet" class="menu-category">
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Bite Buffet — Per Person</div>
+        <div class="menu-price">LKR 1,500</div>
+      </div>
+      <p class="menu-desc">Unlimited access to a rotating selection of bite-sized savouries, snacks and mini desserts. Available nightly from 7 PM.</p>
+      <div class="menu-tags"><span class="menu-tag">Unlimited</span><span class="menu-tag">Nightly</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">VIP Buffet Package</div>
+        <div class="menu-price">LKR 2,800</div>
+      </div>
+      <p class="menu-desc">Premium buffet with seafood station, live cooking, unlimited bites and priority service in VIP room.</p>
+      <div class="menu-tags"><span class="menu-tag">VIP</span><span class="menu-tag">Includes Room</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Group Buffet (min. 10 pax)</div>
+        <div class="menu-price">LKR 1,200 / pp</div>
+      </div>
+      <p class="menu-desc">Special group rate with customised menu selection, reserved seating and a dedicated server.</p>
+      <div class="menu-tags"><span class="menu-tag">Groups</span></div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div id="desserts" class="menu-category">
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Chocolate Lava Cake</div>
+        <div class="menu-price">LKR 900</div>
+      </div>
+      <p class="menu-desc">Warm dark chocolate fondant with a gooey centre, served with vanilla bean ice cream.</p>
+      <div class="menu-tags"><span class="menu-tag">Bestseller</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Crème Brûlée</div>
+        <div class="menu-price">LKR 850</div>
+      </div>
+      <p class="menu-desc">Classic French vanilla custard with a perfectly caramelised sugar crust.</p>
+      <div class="menu-tags"><span class="menu-tag">Chef's Pick</span></div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-header">
+        <div class="menu-item-name">Mango Panna Cotta</div>
+        <div class="menu-price">LKR 800</div>
+      </div>
+      <p class="menu-desc">Silky panna cotta with fresh Alphonso mango coulis and toasted coconut flakes.</p>
+      <div class="menu-tags"><span class="menu-tag">Local Twist</span><span class="menu-tag new">New</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEF SECTION -->
+<div class="chef-section">
+  <div class="reveal">
+    <img src="food_dish.png" alt="Our Chef's Cuisine" class="chef-img"/>
+  </div>
+  <div class="reveal reveal-delay-2">
+    <div class="section-label">The Kitchen</div>
+    <h2 class="section-title">Crafted by a<br/><span>5-Star Chef</span></h2>
+    <div class="gold-divider"></div>
+    <p class="section-subtitle">Our kitchen is led by a chef with decades of experience in Sri Lanka's finest five-star hotels — bringing that same level of excellence to every plate at Chill Town.</p>
+    <div style="margin-top: 2rem;">
+      <a href="contact.html" class="btn-gold">Book Your Table</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Chill Town</div>
+      <p class="footer-tagline">1st Floor, Cargills Express Building, Borella Road, Depanama, Pannipitiya. Live music, great food, zero corkage — every night.</p>
+      <div class="footer-social">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">in</a>
+        <a href="#" title="TikTok">♪</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="entertainment.html">Entertainment</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Reservations</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Experience</div>
+      <ul class="footer-links">
+        <li><a href="#">BYOB Policy</a></li>
+        <li><a href="#">Live Music</a></li>
+        <li><a href="#">VIP Rooms</a></li>
+        <li><a href="#">Banquet Hall</a></li>
+        <li><a href="#">Private Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <div class="footer-contact-item"><span class="icon">📞</span><span>077 136 9369 / +94 72 196 9369</span></div>
+      <div class="footer-contact-item"><span class="icon">📍</span><span>Cargills Express Building, Borella Road, Depanama, Pannipitiya</span></div>
+      <div class="footer-contact-item"><span class="icon">🕐</span><span>Daily: 12:30 PM – Late</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Chill Town BYOB Restaurant. All rights reserved.</span>
+    <span>#ChillTown #BYOBPannipitiya #CorkageFree</span>
+  </div>
+</footer>
+
+<a href="tel:0771369369" class="float-call">📞 077 136 9369</a>
+<script src="script.js"></script>
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

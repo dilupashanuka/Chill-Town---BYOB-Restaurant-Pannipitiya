@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact & Reservations — Chill Town BYOB Restaurant</title>
+<meta name="description" content="Reserve your table or banquet hall at Chill Town Pannipitiya. Call us at 077 136 9369."/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="shortcut icon" href="logo.png" type="image/x-icon">
+<style>
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  background: var(--dark-2);
+}
+.contact-info {
+  padding: 4rem;
+  background: linear-gradient(135deg, rgba(107,33,168,0.15) 0%, var(--dark-3) 100%);
+  border: 1px solid rgba(212,175,55,0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.contact-form-wrap {
+  padding: 4rem;
+}
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.contact-icon {
+  width: 50px; height: 50px;
+  background: rgba(212,175,55,0.1);
+  border: 1px solid rgba(212,175,55,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+.contact-item h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+.contact-item p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.contact-item a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.contact-item a:hover { color: var(--gold); }
+
+/* FORM */
+.form-group { margin-bottom: 1.5rem; }
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+.form-control {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.2);
+  color: var(--text);
+  padding: 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  border-radius: 2px;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 15px rgba(212,175,55,0.1);
+}
+
+/* Specific styling for dropdowns */
+select.form-control {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 3rem;
+  cursor: pointer;
+}
+
+select.form-control option {
+  background: #111118;
+  color: #E8E8F0;
+  padding: 1rem;
+}
+textarea.form-control { resize: vertical; min-height: 120px; }
+
+/* MAP */
+.map-wrap {
+  width: 100%;
+  height: 400px;
+  border-top: 1px solid rgba(212,175,55,0.2);
+  filter: grayscale(100%) invert(90%) contrast(80%);
+}
+
+@media(max-width:1024px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 0; }
+  .contact-info, .contact-form-wrap { padding: 3rem 2rem; }
+}
+@media(max-width:768px) {
+  .contact-info, .contact-form-wrap { padding: 3rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.png" alt="Chill Town" style="height:45px; width:auto; max-width: 150px; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <span style="display:none; flex-direction:column;">
+      <span class="nav-logo-main">Chill Town</span>
+      <span class="nav-logo-sub">BYOB Restaurant · Pannipitiya</span>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="entertainment.html">Entertainment</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html" class="nav-cta active">Reserve Now</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg" style="background-image: url('hero_bg.png');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="page-hero-label">Dine-in, Delivery & Events</div>
+    <h1 class="page-hero-title">Reservations</h1>
+  </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<div class="contact-grid">
+  <div class="contact-info">
+    <div class="reveal">
+      <h2 class="section-title" style="margin-bottom: 3rem;">Get in <span>Touch</span></h2>
+      
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Location</h4>
+          <p>1st Floor, Cargills Express Building,<br/>Borella Road, Depanama,<br/>Pannipitiya, Sri Lanka</p>
+        </div>
+      </div>
+      
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Reservations & Delivery</h4>
+          <p><a href="tel:0771369369">077 136 9369</a><br/><a href="tel:+94721969369">+94 72 196 9369</a></p>
+        </div>
+      </div>
+      
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>Hours of Operation</h4>
+          <p><strong>Daily:</strong> 12:30 PM onwards (Lunch & BYOB)<br/>
+          <strong>Live Music:</strong> 7:00 PM - 12:00 Midnight<br/>
+          <strong>DJ Party (Special Nights):</strong> 8:00 PM - 2:00 AM</p>
+        </div>
+      </div>
+      
+      <div class="contact-item">
+        <div class="contact-icon">🎉</div>
+        <div>
+          <h4>Banquet & VIP</h4>
+          <p>Full A/C Banquet Hall available for Birthday Parties, Weddings & Special Occasions. VIP Rooms available for private gatherings.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  
+  <div class="contact-form-wrap">
+    <div class="reveal reveal-delay-2">
+      <h3 style="font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:0.5rem;">Book Your Table</h3>
+      <p style="color:var(--text-muted); margin-bottom:2.5rem; font-size:0.9rem;">Fill out the form below or call us directly to secure your spot or book our Banquet Hall.</p>
+      
+      <form onsubmit="event.preventDefault(); alert('Reservation request sent! We will contact you shortly.');">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" class="form-control" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" class="form-control" required placeholder="077 XXX XXXX">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Guests</label>
+            <input type="number" class="form-control" required min="1" placeholder="2">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Reservation Type</label>
+          <select class="form-control">
+            <option>Standard Table</option>
+            <option>VIP Room</option>
+            <option>Banquet Hall (Event)</option>
+            <option>Delivery</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea class="form-control" placeholder="Any special requirements, celebrations, etc."></textarea>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%; justify-content:center; margin-top:1rem;">Submit Request</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<iframe class="map-wrap" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.3204997103576!2d79.94056!3d6.85215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNTEnMDcuNyJOIDc5wrA1NicyNi4wIkU!5e0!3m2!1sen!2slk!4v1620000000000!5m2!1sen!2slk" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Chill Town</div>
+      <p class="footer-tagline">1st Floor, Cargills Express Building, Borella Road, Depanama, Pannipitiya. Live music, great food, zero corkage — every night.</p>
+      <div class="footer-social">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">in</a>
+        <a href="#" title="TikTok">♪</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="entertainment.html">Entertainment</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Reservations</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Experience</div>
+      <ul class="footer-links">
+        <li><a href="#">BYOB Policy</a></li>
+        <li><a href="#">Live Music</a></li>
+        <li><a href="#">VIP Rooms</a></li>
+        <li><a href="#">Banquet Hall</a></li>
+        <li><a href="#">Private Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Contact</div>
+      <div class="footer-contact-item"><span class="icon">📞</span><span>077 136 9369 / +94 72 196 9369</span></div>
+      <div class="footer-contact-item"><span class="icon">📍</span><span>Cargills Express Building, Borella Road, Depanama, Pannipitiya</span></div>
+      <div class="footer-contact-item"><span class="icon">🕐</span><span>Daily: 12:30 PM – Late</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Chill Town BYOB Restaurant. All rights reserved.</span>
+    <span>#ChillTown #BYOBPannipitiya #CorkageFree</span>
+  </div>
+</footer>
+
+<a href="tel:0771369369" class="float-call">📞 077 136 9369</a>
+<script src="script.js"></script>
+</body>
+</html>
